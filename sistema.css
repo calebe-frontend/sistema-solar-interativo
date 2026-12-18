@@ -1,0 +1,239 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+    /* Diâmetro do sistema: cabe em qualquer tela, sem cortar a órbita de Netuno */
+    --u: clamp(260px, min(94vw, calc(100svh - 230px)), 820px);
+    --ink: #ece8f7;
+    --mute: #a7a4c9;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+             max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    overflow-x: hidden;
+    color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    background: linear-gradient(135deg, #02010A, #10052B, #24104A, #101B46, #030712) fixed;
+}
+
+/* Estrelas ao fundo */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .8;
+    background-image:
+        radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,.7), transparent),
+        radial-gradient(1.5px 1.5px at 70px 150px, #fff, transparent),
+        radial-gradient(1px 1px at 180px 170px, rgba(255,255,255,.6), transparent);
+    background-size: 210px 210px;
+}
+
+.sr {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+}
+
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* SISTEMA SOLAR */
+.sistema {
+    position: relative;
+    flex: none;
+    width: var(--u);
+    height: var(--u);
+}
+
+.sol {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: calc(var(--u) * .09);
+    height: calc(var(--u) * .09);
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFF176, #FFB300, #FF6F00);
+    box-shadow: 0 0 calc(var(--u) * .08) calc(var(--u) * .02) #FFB300;
+    animation: brilho 2s ease-in-out infinite alternate;
+}
+
+/* ÓRBITAS: tamanho (--d), duração (--t) e posição inicial (--ph) vêm do HTML */
+.orbita {
+    --s: calc(var(--u) * var(--d));
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: var(--s);
+    height: var(--s);
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 50%;
+    animation: girar var(--t) linear infinite;
+    animation-delay: var(--ph, 0s);
+    transition: border-color .3s;
+}
+.orbita.sel { border-color: rgba(255, 255, 255, .6); }
+
+/* PLANETAS: 1em = diâmetro do planeta, então tudo escala junto com a tela */
+.planeta {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    translate: -50% -50%;
+    font-size: calc(var(--u) * var(--p));
+    width: 1em;
+    height: 1em;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--g);
+    box-shadow: inset -.25em -.2em .4em rgba(0,0,0,.5), 0 0 .6em var(--glow);
+    cursor: pointer;
+    transition: scale .3s, box-shadow .3s;
+}
+/* Área de toque maior para planetas pequenos */
+.planeta::before {
+    content: "";
+    position: absolute;
+    inset: min(-.5em, -8px);
+    border-radius: 50%;
+}
+.planeta.on {
+    scale: 1.8;
+    z-index: 2;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.mercurio { --g: linear-gradient(135deg, #D5D5D5, #777777, #A5A5A5); --glow: #A5A5A5; }
+.venus    { --g: linear-gradient(135deg, #F5D49A, #D9A066, #A96C38); --glow: #D9A066; }
+.terra    { --g: linear-gradient(135deg, #36B6E8, #1764B0, #174B35); --glow: #2878C7; }
+.marte    { --g: linear-gradient(135deg, #E77B52, #B9432F, #702719); --glow: #C14432; }
+.jupiter  { --g: linear-gradient(135deg, #E8C49A, #C88B5A, #8C5738); --glow: #C88B5A; }
+.saturno  { --g: linear-gradient(135deg, #F5DEB3, #D2B48C, #A98255); --glow: #D2B48C; }
+.urano    { --g: linear-gradient(135deg, #B5F5F2, #65C9D0, #358EAD); --glow: #65C9D0; }
+.netuno   { --g: linear-gradient(135deg, #527BCE, #2455A4, #102B60); --glow: #2455A4; }
+
+/* Anéis de Saturno */
+.anel {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 240%;
+    height: 70%;
+    margin: -35% 0 0 -120%;
+    border: max(1.5px, .09em) solid rgba(222, 200, 160, .85);
+    border-radius: 50%;
+    rotate: -18deg;
+    pointer-events: none;
+}
+
+/* Lua da Terra */
+.orbita-lua {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 230%;
+    height: 230%;
+    margin: -115% 0 0 -115%;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 50%;
+    animation: girar 3s linear infinite;
+    pointer-events: none;
+}
+.lua {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: .4em;
+    height: .4em;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFFFFF, #A5A5A5, #555555);
+    box-shadow: 0 0 .3em #fff;
+}
+
+/* PAINEL DE CONTROLES */
+.painel {
+    display: grid;
+    gap: 12px;
+    width: min(100%, 640px);
+    text-align: center;
+}
+.info { margin: 0; min-height: 3em; color: var(--mute); }
+.info strong { color: var(--ink); }
+
+.chips, .ctrl { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
+.chips { gap: 8px; }
+.ctrl { gap: 12px 20px; }
+.ctrl label { display: flex; align-items: center; gap: 10px; color: var(--mute); }
+.ctrl input { width: min(46vw, 180px); min-height: 44px; accent-color: #FFB300; }
+output { min-width: 3ch; color: var(--ink); }
+
+.chip, .ctrl button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .06);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+    transition: background .25s, border-color .25s, box-shadow .25s;
+}
+.chip::before {
+    content: "";
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--g);
+}
+.chip[aria-pressed="true"] {
+    background: rgba(255, 255, 255, .18);
+    border-color: #fff;
+    box-shadow: 0 0 16px -2px var(--glow);
+}
+@media (hover: hover) {
+    .chip:hover, .ctrl button:hover { background: rgba(255, 255, 255, .16); }
+}
+
+/* Telas largas e baixas (notebook, tablet deitado, celular deitado): painel ao lado */
+@media (orientation: landscape) and (min-width: 760px) {
+    :root { --u: clamp(260px, min(64vw, calc(100svh - 40px)), 900px); }
+    body { flex-direction: row; gap: 40px; }
+    .painel { width: 300px; text-align: left; }
+    .chips, .ctrl { justify-content: flex-start; }
+}
+
+@keyframes girar { to { transform: rotate(360deg); } }
+
+@keyframes brilho {
+    from { box-shadow: 0 0 calc(var(--u) * .08) calc(var(--u) * .02) #FFB300; }
+    to   { box-shadow: 0 0 calc(var(--u) * .10) calc(var(--u) * .03) #FF6F00; }
+}
+
+/* Link de volta para a página principal */
+.voltar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    color: var(--mute);
+    text-decoration: none;
+    transition: color .25s;
+}
+.voltar:hover { color: var(--ink); }

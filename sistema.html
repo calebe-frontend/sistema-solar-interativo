@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#02010A">
+    <title>Simulação do Sistema Solar</title>
+    <link rel="stylesheet" href="sistema.css">
+</head>
+<body>
+    <h1 class="sr">Simulação do Sistema Solar</h1>
+
+    <main class="sistema" id="sistema" aria-label="Os oito planetas girando ao redor do Sol">
+        <div class="sol" role="img" aria-label="Sol"></div>
+
+        <div class="orbita" style="--d:.22;--p:.026;--t:5s;--ph:-0.5s">
+            <button type="button" class="planeta mercurio" aria-label="Mercúrio"></button>
+        </div>
+
+        <div class="orbita" style="--d:.33;--p:.04;--t:8s;--ph:-2s">
+            <button type="button" class="planeta venus" aria-label="Vênus"></button>
+        </div>
+
+        <div class="orbita" style="--d:.44;--p:.042;--t:12s;--ph:-5s">
+            <button type="button" class="planeta terra" aria-label="Terra">
+                <span class="orbita-lua"><span class="lua"></span></span>
+            </button>
+        </div>
+
+        <div class="orbita" style="--d:.54;--p:.032;--t:18s;--ph:-9s">
+            <button type="button" class="planeta marte" aria-label="Marte"></button>
+        </div>
+
+        <div class="orbita" style="--d:.65;--p:.09;--t:30s;--ph:-3s">
+            <button type="button" class="planeta jupiter" aria-label="Júpiter"></button>
+        </div>
+
+        <div class="orbita" style="--d:.76;--p:.075;--t:42s;--ph:-20s">
+            <button type="button" class="planeta saturno" aria-label="Saturno">
+                <span class="anel"></span>
+            </button>
+        </div>
+
+        <div class="orbita" style="--d:.85;--p:.055;--t:56s;--ph:-40s">
+            <button type="button" class="planeta urano" aria-label="Urano"></button>
+        </div>
+
+        <div class="orbita" style="--d:.94;--p:.054;--t:72s;--ph:-10s">
+            <button type="button" class="planeta netuno" aria-label="Netuno"></button>
+        </div>
+    </main>
+
+    <section class="painel" aria-label="Controles da simulação">
+        <p class="info" id="info" aria-live="polite"></p>
+        <div class="chips" id="chips"></div>
+        <div class="ctrl">
+            <button type="button" id="play">Pausar</button>
+            <label>Velocidade
+                <input type="range" id="vel" min="0.25" max="8" step="0.25" value="1">
+                <output id="velv">1x</output>
+            </label>
+        </div>
+        <a class="voltar" href="index.html">← Voltar para os planetas</a>
+    </section>
+
+    <script src="sistema.js"></script>
+</body>
+</html>
